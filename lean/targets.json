@@ -24,6 +24,30 @@
           "value": "这个值给出加入均匀白噪声时，为保证任意四个二结果量子比特测量都相容，原测量效果可保留的最大比例。相应的白噪声比例为 $1-2/\\sqrt{13}$。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero gives the uniform effects and one gives the original effects. The closed positive semidefinite conditions allow zero effects, including in an attaining parent.",
+        "correspondence": {
+          "conclusion": "Every legitimate quadruple has degree at least the stated constant and some legitimate quadruple has exactly that degree.",
+          "correspondence": "A relabeling of the four measurements and the two outcomes carries every marginal equality to the corresponding filtered Lean sum. The attained extrema identify the Lean supremum and infimum with the source maximum and minimum.",
+          "definitions": "Definitions 2.13 and 2.15–2.16 specify the normalized common parent POVM, uniform white noise and the individual and global extrema. The target uses finite matrices and the real supremum and infimum.",
+          "hypotheses": "The input tuple ranges over four binary POVMs on the complex qubit, with positive semidefinite matrices adding to the identity for each measurement.",
+          "reviewer": "site-review-Ki4oOmVrYb2kR9gNdGzo0GhzPNj1kYezPhfj1OK3KVo",
+          "scope": "This is the precise complex d=2, g=4 and all-binary case of Definition 2.16 and the entire positive equality in Conjecture 6.10.",
+          "source_statement": "ArXiv 2512.17706v1, §6.3, p. 44, Conjecture 6.10 asserts that the complex-qubit minimum compatibility degree for four dichotomic measurements equals two divided by the square root of thirteen."
+        },
+        "dependencies": "The target imports Mathlib for matrices, finite sums and real order extrema. The separately pinned Trureturing proof supplies compactness, the universal compatibility lower bound and an attaining tuple.",
+        "domains": "The complex effects are two-by-two matrices. Fin 4 indexes measurements and Bool indexes outcomes. Real parameters lie in the closed interval from zero to one.",
+        "evidence": {
+          "audit_sha256": "11c73c91e6327ec358e726d8e4e5f5c301b71573b3d7a4165962f1196e40342e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "04c4566e352530d3fe3a139ac0d41d228ff473188c720c8d77efdc2c2ea93e87"
+        },
+        "nonvacuity": "The constant half-identity tuple lies in the measurement domain. The constant sixteenth-identity parent makes zero feasible for each tuple. A legal projective trine-plus-perpendicular tuple attains the global value.",
+        "preparer": "site-publication-aa36774b8889dcc633e030c93f3f1a8636dedad0",
+        "reviewer": "site-review-Ki4oOmVrYb2kR9gNdGzo0GhzPNj1kYezPhfj1OK3KVo",
+        "source_sha256": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f",
+        "target_digest": "d86f6dba9d15a7a571cd6a03df59e3ebecf39f574bffb10cbc8a51ace2ed0d0e"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "aa36774b8889dcc633e030c93f3f1a8636dedad0",
         "sha256": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d86f6dba9d15a7a571cd6a03df59e3ebecf39f574bffb10cbc8a51ace2ed0d0e"
     }
   }
