@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The closed positive semidefinite condition admits zero effects and effects with zero eigenvalues, including the POVM consisting of zero and identity.",
+      "clause": "measurement-domain",
+      "conclusion": "The two effects of every measurement sum to the identity, implementing the normalization in the source before the noise map is applied.",
+      "definitions": "The effects are two-by-two complex matrices. A POVM is pointwise positive semidefinite and the sum of its effects is the matrix identity.",
+      "dependencies": "The two finite label types, matrix positive semidefiniteness and the finite sum use Mathlib. Numbering the two outcomes by Bool preserves all source quantifiers.",
+      "hypotheses": "The domain is an arbitrary quadruple of binary POVMs on the complex qubit space. No trace, projection, unbiasedness or distinctness condition is imposed.",
+      "nonvacuity": "Taking both effects equal to half of the identity yields a valid POVM in each of the four positions and exhibits a tuple in the domain.",
+      "quantifiers": "All four measurement labels and both outcomes of every measurement are included. For each measurement the positivity requirement ranges over every outcome.",
+      "scope_and_credit": "The complex qubit and dichotomic specialization is the one stated by Bluhm, Evert, Klep, Magron and Nechita in their Conjecture 6.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero every noisy effect is half of the identity. At one the noisy tuple equals the original tuple.",
+      "clause": "white-noise",
+      "conclusion": "The effectwise affine formula is Definition 2.15 with k equal to two and yields normalized positive semidefinite effects for each noisy measurement.",
+      "definitions": "The white-noise effect is half of the identity for each outcome. The coefficient of the original effect is s and the coefficient of the uniform effect is one minus s.",
+      "dependencies": "The Lean expression uses real scalar multiplication on complex matrices for both coefficients and complex scalar one half to construct the uniform effect.",
+      "hypotheses": "For every legal tuple and a parameter in the closed unit interval both coefficients are nonnegative and sum to one.",
+      "nonvacuity": "The expressions are defined throughout the closed interval, and the completely noisy tuple admits the parent assigning identity divided by sixteen to each outcome.",
+      "quantifiers": "A single real parameter applies to every measurement and every outcome of the tuple. The closed parameter interval is imposed by fourQubitFeasible.",
+      "scope_and_credit": "Uniform white noise is the model chosen by the five source authors in Definition 2.15. The source compares earlier numerics on rank-one projective measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product outcome space has sixteen elements, eight in each fixed-coordinate sum. The definition permits zero joint effects and all exact boundary equalities.",
+      "clause": "one-joint-povm",
+      "conclusion": "Every noisy effect is exactly the corresponding marginal of the common joint POVM, which realizes the compatibility predicate from Definition 2.13.",
+      "definitions": "The joint POVM is normalized and has a positive semidefinite effect for each binary four-tuple. To take a marginal the finite sum selects the tuples with the prescribed coordinate.",
+      "dependencies": "The predicate reuses fourQubitIsPOVM for each noisy measurement and the common parent. Finite filtered sums implement omission of the fixed outcome coordinate from the source summation.",
+      "hypotheses": "The target records that the four inputs to its compatibility predicate are POVMs. White noise preserves that property for legal tuples throughout the feasible interval.",
+      "nonvacuity": "The constant parent with each effect equal to one sixteenth of the identity gives all half-identity marginals, so compatibility has an explicit instance.",
+      "quantifiers": "For each tested noisy tuple there exists one joint POVM on binary four-tuples. For that same joint POVM the marginal equality holds for all four labels and both outcomes.",
+      "scope_and_credit": "The common parent and its simultaneous equalities come from Definition 2.13 in the original paper by Bluhm, Evert, Klep, Magron and Nechita.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is feasible, one bounds the feasible set, and one is feasible exactly when the original tuple is compatible.",
+      "clause": "greatest-feasible-parameter",
+      "conclusion": "The innermost extremum is the largest feasible fraction of the original effects. Its value agrees with the compatibility degree for an individual tuple.",
+      "definitions": "The target takes the real supremum of the feasible set. The fixed upstream compatDegree_attained gives membership of that supremum, which identifies it as the source maximum.",
+      "dependencies": "The fixed upstream declaration compatDegree_attained uses compactness of the projected set of parent witnesses and nonemptiness to justify maximum attainment.",
+      "hypotheses": "Feasibility combines membership in the closed interval with the one-parent compatibility condition applied after adding uniform noise.",
+      "nonvacuity": "The uniform sixteen-outcome parent at zero ensures that the feasible set is nonempty before its supremum is taken.",
+      "quantifiers": "For every legal input tuple the feasible parameters range over the real closed unit interval with a compatible noisy tuple at each feasible parameter.",
+      "scope_and_credit": "Definition 2.16 in the source uses a maximum. The fixed Lean development verifies agreement with the supremum used in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Biased and degenerate POVMs are included. Compatibility degrees lie between zero and one, giving bounds on the outer image set.",
+      "clause": "minimum-over-povms",
+      "conclusion": "The upstream IsLeast witness identifies the infimum with an attained minimum of the actual degree set, as used in Definition 2.16.",
+      "definitions": "The image set consists of the values of fourQubitCompatibilityDegree on fourQubitPOVMTuples. The real infimum of this set is the target left-hand side.",
+      "dependencies": "The target uses the image of the admissible tuple set under the inner supremum and real infimum. Upstream minimum_attained supplies the needed least-element witness.",
+      "hypotheses": "All binary POVM quadruples on the two-dimensional complex space are admissible. The paper shorthand fixes each of the four outcome counts to two.",
+      "nonvacuity": "The constant half-identity tuple makes the image nonempty, and the fixed proof exhibits a trine-plus-perpendicular tuple realizing the least value.",
+      "quantifiers": "The outer extremum ranges over the degrees of every four-tuple whose four entries satisfy the POVM predicate, with a separate compatibility degree calculated for each tuple.",
+      "scope_and_credit": "The minimum and the order of the parameters in s_C(2,4) come from Definition 2.16 of Bluhm, Evert, Klep, Magron and Nechita.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two divided by the square root of thirteen is strictly between zero and one. A witness with that degree is allowed to attain the boundary of its own feasible interval.",
+      "clause": "conjectured-exact-value",
+      "conclusion": "The target asserts the equality in Conjecture 6.10. The exact constant and equality direction agree with the display and its universal lower bound and attainment clauses.",
+      "definitions": "The left-hand side is the least attained degree over all legal tuples. The right-hand side is the real number two divided by the positive square root of thirteen.",
+      "dependencies": "At the fixed Trureturing revision, result follows from minimum_attained.csInf_eq. The proof candidate reduces the target to claim by definitional equality for checking in topic CI.",
+      "hypotheses": "Measurements, the interval and compatibility retain the hypotheses of Definitions 2.13 and 2.15–2.16, specialized to four binary measurements on a complex qubit.",
+      "nonvacuity": "Upstream minimum_attained provides a specific legal attaining tuple and independently establishes the lower bound for an arbitrary member of the degree set.",
+      "quantifiers": "The exact minimum requires both a lower bound on the degree of every legal tuple and existence of at least one legal tuple whose degree equals that bound.",
+      "scope_and_credit": "The five paper authors posed the equality and gave the upper bound in Theorem 6.9. The exact proof is credited to the fixed later Trureturing declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04c4566e352530d3fe3a139ac0d41d228ff473188c720c8d77efdc2c2ea93e87",
+  "repository": "lean4human/L4H-20261210-191007-4723-BluhmFourQubitCompatibilityDegree",
+  "reviewer_operation": "site-review-Ki4oOmVrYb2kR9gNdGzo0GhzPNj1kYezPhfj1OK3KVo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover all admissible inputs, uniform white noise, the common parent and every marginal, the greatest feasible parameter, the minimum over the resulting degrees, and the exact equality in Conjecture 6.10. The fixed proof gives attainment for the inner and outer extrema and the positive direction of the conjecture.",
+  "source_digest": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f",
+  "target_id": "proposition"
+}

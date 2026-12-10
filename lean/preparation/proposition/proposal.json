@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E=(E_{i,b})_{i=1,\\ldots,4;\\ b\\in\\{0,1\\}}$ range over all quadruples of two-outcome POVMs on $\\mathbb C^2$. Each $E_{i,b}$ is a positive semidefinite $2\\times2$ complex matrix and $E_{i,0}+E_{i,1}=I_2$.",
+      "id": "measurement-domain",
+      "lean_fragment": "abbrev FourQubitEffect := Matrix (Fin 2) (Fin 2) ℂ\n\nabbrev FourQubitMeasurements := Fin 4 → Bool → FourQubitEffect\n\n/-- A finite POVM on the complex qubit space. -/\ndef fourQubitIsPOVM {Ω : Type} [Fintype Ω] (M : Ω → FourQubitEffect) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $s\\in[0,1]$, set $E_{i,b}(s)=sE_{i,b}+(1-s)I_2/2$.",
+      "id": "white-noise",
+      "lean_fragment": "noncomputable def fourQubitNoisy (s : ℝ) (E : FourQubitMeasurements) : FourQubitMeasurements :=\n  fun i b => s • E i b + (1 - s) • ((1 / 2 : ℂ) • (1 : FourQubitEffect))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four noisy measurements are compatible if there exists one POVM $(J_\\varepsilon)_{\\varepsilon\\in\\{0,1\\}^4}$ on $\\mathbb C^2$ such that\n$$\nE_{i,b}(s)=\\sum_{\\varepsilon:\\,\\varepsilon_i=b}J_\\varepsilon\n\\qquad\\text{for every }i,b.\n$$\nIn particular, every $J_\\varepsilon$ is positive semidefinite and $\\sum_\\varepsilon J_\\varepsilon=I_2$.",
+      "id": "one-joint-povm",
+      "lean_fragment": "def fourQubitCompatible (E : FourQubitMeasurements) : Prop :=\n  (∀ i, fourQubitIsPOVM (E i)) ∧\n    ∃ J : (Fin 4 → Bool) → FourQubitEffect, fourQubitIsPOVM J ∧\n      ∀ i b, E i b = ∑ ε with ε i = b, J ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_{\\mathbb C}(E)$ be the largest $s\\in[0,1]$ for which the four noisy measurements are compatible.",
+      "id": "greatest-feasible-parameter",
+      "lean_fragment": "noncomputable def fourQubitFeasible (E : FourQubitMeasurements) : Set ℝ :=\n  {s | s ∈ Set.Icc 0 1 ∧ fourQubitCompatible (fourQubitNoisy s E)}\n\nnoncomputable def fourQubitCompatibilityDegree (E : FourQubitMeasurements) : ℝ :=\n  sSup (fourQubitFeasible E)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s_{\\mathbb C}(2,4)$ be the minimum of $s_{\\mathbb C}(E)$ over all the quadruples $E$ specified above.",
+      "id": "minimum-over-povms",
+      "lean_fragment": "def fourQubitPOVMTuples : Set FourQubitMeasurements :=\n  {E | ∀ i, fourQubitIsPOVM (E i)}\n\nnoncomputable def fourQubitMinimumCompatibilityDegree : ℝ :=\n  sInf (fourQubitCompatibilityDegree '' fourQubitPOVMTuples)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\ns_{\\mathbb C}(2,4)=\\frac{2}{\\sqrt{13}}\n$$\nhold? The equality asserts that every such quadruple has compatibility degree at least $2/\\sqrt{13}$ and that some quadruple attains this degree.",
+      "id": "conjectured-exact-value",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  fourQubitMinimumCompatibilityDegree = 2 / Real.sqrt 13",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa36774b8889dcc633e030c93f3f1a8636dedad0",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact worst-case compatibility degree for all binary POVM quadruples on a complex qubit, with one common joint POVM and both extrema fixed by the source definitions.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita posed Conjecture 6.10 and established its upper bound. They credit Bavaresco et al. for the matching numerical bound in a model agreeing on rank-one projective measurements. The later fixed Trureturing result proves the equality.",
+      "motivation": "Determine the largest fraction of the initial effects that uniform white noise can retain while guaranteeing joint measurability for every four-tuple of two-outcome qubit measurements.",
+      "statement": "Let $s_{\\mathbb C}(E)$ be the largest $s\\in[0,1]$ for which the four noisy measurements are compatible. Let $s_{\\mathbb C}(2,4)$ be the minimum of $s_{\\mathbb C}(E)$ over all the quadruples $E$ specified above.\n\nDoes\n$$\ns_{\\mathbb C}(2,4)=\\frac{2}{\\sqrt{13}}\n$$\nhold? The equality asserts that every such quadruple has compatibility degree at least $2/\\sqrt{13}$ and that some quadruple attains this degree.",
+      "title": "Bluhm et al.’s Conjecture 6.10 on the Minimum Compatibility Degree of Four Dichotomic Qubit Measurements"
+    },
+    "zh": {
+      "contribution": "冻结目标依原文固定同一个联合 POVM、单个四元组的最大可行参数，以及所有合法四元组的最小相容度，并断言该最小值的确切数值。",
+      "credit": "猜想 6.10 及其上界归于 Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 与 Ion Nechita。论文引用 Bavaresco 等人在秩一投影测量上模型一致的数值上界。固定的 Trureturing 声明证明完整等式。",
+      "motivation": "确定均匀白噪声保证任意四个二结果量子比特测量联合可测时，能够保留的原测量效果的最大比例。",
+      "statement": "记 $s_{\\mathbb C}(E)$ 为使四个加噪测量相容的最大 $s\\in[0,1]$，并令 $s_{\\mathbb C}(2,4)$ 为 $s_{\\mathbb C}(E)$ 在上述所有四元组 $E$ 上的最小值。\n\n是否有\n$$\ns_{\\mathbb C}(2,4)=\\frac{2}{\\sqrt{13}}\\,?\n$$\n该等式要求每组测量的相容度都至少为 $2/\\sqrt{13}$，并且存在达到该值的四元组。",
+      "title": "Bluhm 等人关于四个二结果量子比特测量最小相容度的猜想 6.10"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-191007-4723-BluhmFourQubitCompatibilityDegree",
+  "review_scope": {
+    "boundary_cases": "Zero gives the uniform effects and one gives the original effects. The closed positive semidefinite conditions allow zero effects, including in an attaining parent.",
+    "correspondence": {
+      "conclusion": "Every legitimate quadruple has degree at least the stated constant and some legitimate quadruple has exactly that degree.",
+      "correspondence": "A relabeling of the four measurements and the two outcomes carries every marginal equality to the corresponding filtered Lean sum. The attained extrema identify the Lean supremum and infimum with the source maximum and minimum.",
+      "definitions": "Definitions 2.13 and 2.15–2.16 specify the normalized common parent POVM, uniform white noise and the individual and global extrema. The target uses finite matrices and the real supremum and infimum.",
+      "hypotheses": "The input tuple ranges over four binary POVMs on the complex qubit, with positive semidefinite matrices adding to the identity for each measurement.",
+      "reviewer": "site-review-Ki4oOmVrYb2kR9gNdGzo0GhzPNj1kYezPhfj1OK3KVo",
+      "scope": "This is the precise complex d=2, g=4 and all-binary case of Definition 2.16 and the entire positive equality in Conjecture 6.10.",
+      "source_statement": "ArXiv 2512.17706v1, §6.3, p. 44, Conjecture 6.10 asserts that the complex-qubit minimum compatibility degree for four dichotomic measurements equals two divided by the square root of thirteen."
+    },
+    "dependencies": "The target imports Mathlib for matrices, finite sums and real order extrema. The separately pinned Trureturing proof supplies compactness, the universal compatibility lower bound and an attaining tuple.",
+    "domains": "The complex effects are two-by-two matrices. Fin 4 indexes measurements and Bool indexes outcomes. Real parameters lie in the closed interval from zero to one.",
+    "nonvacuity": "The constant half-identity tuple lies in the measurement domain. The constant sixteenth-identity parent makes zero feasible for each tuple. A legal projective trine-plus-perpendicular tuple attains the global value.",
+    "preparer": "site-publication-aa36774b8889dcc633e030c93f3f1a8636dedad0",
+    "reviewer": "site-review-Ki4oOmVrYb2kR9gNdGzo0GhzPNj1kYezPhfj1OK3KVo",
+    "source_sha256": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f",
+    "target_digest": "d86f6dba9d15a7a571cd6a03df59e3ebecf39f574bffb10cbc8a51ace2ed0d0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "§6.3, p. 44, Conjecture 6.10. Definitions 2.13 and 2.15–2.16 are in §2.3, pp. 12–13.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita proved the upper bound in Theorem 6.9 and gave a projective example in Eq. (41). They cite Bavaresco et al. (2017), Table I, for the matching numerical upper bound in a model that agrees with theirs on rank-one projective measurements. TrureTuring proved the exact value by constructing a joint POVM at the stated parameter for every quadruple, including biased POVMs, and proving attainment by a trine-plus-perpendicular quadruple.",
+    "revision": "aa36774b8889dcc633e030c93f3f1a8636dedad0",
+    "sha256": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f"
+  },
+  "source_digest": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f",
+  "sources": {
+    "README.md": {
+      "sha256": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev FourQubitEffect := Matrix (Fin 2) (Fin 2) ℂ\n\nabbrev FourQubitMeasurements := Fin 4 → Bool → FourQubitEffect\n\n/-- A finite POVM on the complex qubit space. -/\ndef fourQubitIsPOVM {Ω : Type} [Fintype Ω] (M : Ω → FourQubitEffect) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1\n\n/-- Compatibility means that all four POVMs are marginals of one parent POVM. -/\ndef fourQubitCompatible (E : FourQubitMeasurements) : Prop :=\n  (∀ i, fourQubitIsPOVM (E i)) ∧\n    ∃ J : (Fin 4 → Bool) → FourQubitEffect, fourQubitIsPOVM J ∧\n      ∀ i b, E i b = ∑ ε with ε i = b, J ε\n\nnoncomputable def fourQubitNoisy (s : ℝ) (E : FourQubitMeasurements) : FourQubitMeasurements :=\n  fun i b => s • E i b + (1 - s) • ((1 / 2 : ℂ) • (1 : FourQubitEffect))\n\nnoncomputable def fourQubitFeasible (E : FourQubitMeasurements) : Set ℝ :=\n  {s | s ∈ Set.Icc 0 1 ∧ fourQubitCompatible (fourQubitNoisy s E)}\n\nnoncomputable def fourQubitCompatibilityDegree (E : FourQubitMeasurements) : ℝ :=\n  sSup (fourQubitFeasible E)\n\ndef fourQubitPOVMTuples : Set FourQubitMeasurements :=\n  {E | ∀ i, fourQubitIsPOVM (E i)}\n\nnoncomputable def fourQubitMinimumCompatibilityDegree : ℝ :=\n  sInf (fourQubitCompatibilityDegree '' fourQubitPOVMTuples)\n\n/-- Bluhm, Evert, Klep, Magron and Nechita, Conjecture 6.10. -/\ndef wishpool_target_prop : Prop :=\n  fourQubitMinimumCompatibilityDegree = 2 / Real.sqrt 13\n",
+    "state": "preparing",
+    "target_digest": "d86f6dba9d15a7a571cd6a03df59e3ebecf39f574bffb10cbc8a51ace2ed0d0e"
+  },
+  "target_id": "proposition"
+}
