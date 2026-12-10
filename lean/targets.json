@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-191007-4723-BluhmFourQubitCompatibilityDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s_{\\mathbb C}(E)$ be the largest $s\\in[0,1]$ for which the four noisy measurements are compatible. Let $s_{\\mathbb C}(2,4)$ be the minimum of $s_{\\mathbb C}(E)$ over all the quadruples $E$ specified above.\n\nDoes\n$$\ns_{\\mathbb C}(2,4)=\\frac{2}{\\sqrt{13}}\n$$\nhold? The equality asserts that every such quadruple has compatibility degree at least $2/\\sqrt{13}$ and that some quadruple attains this degree.",
+          "title": "Bluhm et al.’s Conjecture 6.10 on the Minimum Compatibility Degree of Four Dichotomic Qubit Measurements",
+          "value": "The value fixes the largest fraction of the original effects that can be retained while uniform white noise guarantees joint measurability for every quadruple of dichotomic qubit measurements. The corresponding white-noise fraction is $1-2/\\sqrt{13}$."
+        },
+        "zh": {
+          "statement": "记 $s_{\\mathbb C}(E)$ 为使四个加噪测量相容的最大 $s\\in[0,1]$，并令 $s_{\\mathbb C}(2,4)$ 为 $s_{\\mathbb C}(E)$ 在上述所有四元组 $E$ 上的最小值。\n\n是否有\n$$\ns_{\\mathbb C}(2,4)=\\frac{2}{\\sqrt{13}}\\,?\n$$\n该等式要求每组测量的相容度都至少为 $2/\\sqrt{13}$，并且存在达到该值的四元组。",
+          "title": "Bluhm 等人关于四个二结果量子比特测量最小相容度的猜想 6.10",
+          "value": "这个值给出加入均匀白噪声时，为保证任意四个二结果量子比特测量都相容，原测量效果可保留的最大比例。相应的白噪声比例为 $1-2/\\sqrt{13}$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "§6.3, p. 44, Conjecture 6.10. Definitions 2.13 and 2.15–2.16 are in §2.3, pp. 12–13.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita proved the upper bound in Theorem 6.9 and gave a projective example in Eq. (41). They cite Bavaresco et al. (2017), Table I, for the matching numerical upper bound in a model that agrees with theirs on rank-one projective measurements. TrureTuring proved the exact value by constructing a joint POVM at the stated parameter for every quadruple, including biased POVMs, and proving attainment by a trine-plus-perpendicular quadruple.",
+        "revision": "aa36774b8889dcc633e030c93f3f1a8636dedad0",
+        "sha256": "430b9d13f26ce03f2d7945b19349f68a52b12ee9f939d84b84e871be942d8b9f"
+      },
+      "state": "preparing",
+      "target_digest": "d86f6dba9d15a7a571cd6a03df59e3ebecf39f574bffb10cbc8a51ace2ed0d0e"
+    }
+  }
 }
